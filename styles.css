@@ -1,0 +1,595 @@
+/* Custom Styles for Three Lancer */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Hide cursor follower on touch devices */
+@media (hover: hover) and (pointer: fine) {
+    body {
+        cursor: none;
+    }
+    
+    body * {
+        cursor: none;
+    }
+}
+
+/* Show cursor on touch devices */
+@media (hover: none) or (pointer: coarse) {
+    #cursor-follower {
+        display: none;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Multi-Monitor Command Center */
+.monitor-setup {
+    padding: 2rem 0;
+}
+
+.monitor-stands-base {
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, #1a1a1a 0%, #0a0a0a 100%);
+    border-radius: 8px 8px 0 0;
+    margin: 0 auto;
+    max-width: 95%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+@media (max-width: 1024px) {
+    .monitor-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .monitor-grid {
+        gap: 0.75rem;
+        padding: 0.5rem;
+    }
+}
+
+.monitor-frame {
+    position: relative;
+    opacity: 0.4;
+    transform: scale(0.95);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.monitor-frame.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 10;
+}
+
+.monitor-bezel {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.monitor-screen {
+    background: #000;
+    border-radius: 6px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.8);
+    min-height: 250px;
+}
+
+@media (min-width: 640px) {
+    .monitor-screen {
+        min-height: 300px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .monitor-screen {
+        min-height: 400px;
+    }
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #0a0a0a 0%, #050505 100%);
+}
+
+@media (min-width: 640px) {
+    .screen-content {
+        padding: 1rem 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .screen-content {
+        padding: 1rem 1.5rem;
+    }
+}
+
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.screen-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.screen-status {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'SF Mono', monospace;
+    transition: color 0.3s ease;
+}
+
+.monitor-frame.active .screen-status {
+    color: #34d399;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.screen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    min-height: 0;
+}
+
+/* Custom scrollbar for screen body */
+.screen-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.screen-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.screen-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* Discovery Screen Styles */
+.metric-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 0.875rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.monitor-frame.active .metric-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-family: 'SF Mono', monospace;
+}
+
+.metric-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.metric-fill {
+    height: 100%;
+    background: linear-gradient(to right, #34d399, #10b981);
+    width: 0%;
+    transition: width 0.1s linear;
+    border-radius: 2px;
+}
+
+/* Architecture Screen Styles */
+.stack-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    justify-content: center;
+}
+
+.stack-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    transition: opacity 0.5s ease, transform 0.5s ease, color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    transform: translateX(-20px);
+    opacity: 0;
+}
+
+.monitor-frame.active .stack-item {
+    opacity: 1;
+    transform: translateX(0);
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.monitor-frame.active #stack-frontend {
+    transition-delay: 0.2s;
+}
+
+.monitor-frame.active #stack-backend {
+    transition-delay: 0.4s;
+}
+
+.monitor-frame.active #stack-infra {
+    transition-delay: 0.6s;
+}
+
+/* Execution Screen Styles */
+.build-log {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 1rem;
+    font-family: 'SF Mono', monospace;
+    font-size: 0.75rem;
+    min-height: 120px;
+    margin-bottom: 1rem;
+}
+
+.log-line {
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.monitor-frame.active .log-line {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.log-line.active {
+    color: #34d399;
+}
+
+.build-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'SF Mono', monospace;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Optimization Screen Styles */
+.performance-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+    justify-content: center;
+}
+
+.chart-bar {
+    position: relative;
+}
+
+.chart-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.chart-fill {
+    height: 24px;
+    background: linear-gradient(to right, #34d399, #10b981);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.1s linear;
+    position: relative;
+}
+
+.chart-value {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #000;
+    font-family: 'SF Mono', monospace;
+}
+
+
+/* Horizontal Scroll Styles */
+.horizontal-scroll-container {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.horizontal-scroll-content {
+    padding-bottom: 2rem;
+}
+
+/* Smooth transitions */
+a, button {
+    transition: all 0.3s ease;
+}
+
+/* Text selection */
+::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Focus states */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+/* Animation for statement text */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#statement-text {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Service item hover effect */
+.service-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: white;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover::before {
+    transform: scaleY(1);
+}
+
+/* Canvas container */
+#system-canvas-container {
+    position: relative;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+/* Contact form styles */
+#contact-form input,
+#contact-form textarea,
+#contact-form select {
+    font-family: inherit;
+}
+
+#contact-form button {
+    cursor: pointer;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.5rem !important;
+        line-height: 1.1 !important;
+    }
+    
+    h2 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+    }
+    
+    h3 {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+    /* Better touch targets */
+    a, button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Improved spacing */
+    section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+    
+    /* Better form inputs */
+    input, textarea, select {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 0.75rem;
+    }
+    
+    /* Horizontal scroll improvements */
+    .horizontal-scroll-container {
+        -webkit-overflow-scrolling: touch;
+        scroll-padding: 1rem;
+    }
+    
+    .project-card {
+        min-width: 85vw;
+    }
+}
+
+/* Smooth scroll snap for horizontal scroll */
+.horizontal-scroll-container {
+    scroll-snap-type: x mandatory;
+}
+
+.project-card {
+    scroll-snap-align: start;
+}
+
+/* Mobile menu styles */
+#mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+#mobile-menu.open {
+    max-height: 300px;
+    transition: max-height 0.3s ease-in;
+}
+
+/* Touch device improvements */
+@media (hover: none) or (pointer: coarse) {
+    .service-item:hover::before {
+        transform: scaleY(0);
+    }
+    
+    .service-item:active::before {
+        transform: scaleY(1);
+    }
+    
+    /* Better active states for touch */
+    a:active, button:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}
+
+/* Smooth animations */
+@media (prefers-reduced-motion: no-preference) {
+    * {
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
